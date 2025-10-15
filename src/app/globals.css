@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Montserrat', system-ui, sans-serif;
+  }
+  
+  body {
+    @apply bg-cosmic text-text overflow-x-hidden min-h-screen;
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-glass backdrop-blur-sm border border-white/10 rounded-cosmic shadow-cosmic;
+  }
+  
+  .cosmic-button {
+    @apply bg-gradient-to-r from-accent to-accent-2 text-gray-900 font-semibold px-6 py-3 rounded-full transition-all duration-300 hover:scale-105 hover:shadow-cosmic-lg;
+  }
+  
+  .yantra-card {
+    @apply transition-all duration-300 ease-out;
+  }
+  
+  .yantra-card.center {
+    @apply scale-110 z-10;
+  }
+  
+  .yantra-card img {
+    @apply rounded-full border-2 border-white/10 shadow-cosmic transition-all duration-300;
+  }
+  
+  .yantra-card.center img {
+    @apply border-ring shadow-cosmic-lg;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-accent to-accent-2 bg-clip-text text-transparent;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
